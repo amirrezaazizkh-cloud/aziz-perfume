@@ -1,0 +1,188 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AZIZ PERFUME | فروشگاه عطر</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f5f0e7;color:#171510;font-family:Tahoma,Arial,sans-serif}
+header{background:#171510;color:#d9bd7a;padding:25px 15px;text-align:center}
+.logo{font-family:Georgia,serif;font-size:38px;letter-spacing:5px}
+header p{font-size:11px;letter-spacing:5px;margin:8px}
+nav{display:flex;justify-content:center;gap:25px;padding:17px;background:#27231d}
+nav a{color:#ead8ae;text-decoration:none;font-size:13px}
+.hero{text-align:center;padding:65px 15px;background:linear-gradient(#171510aa,#171510aa),url('https://images.unsplash.com/photo-1594035910387-fea47794261f?w=1200') center/cover;color:white}
+.hero h1{font-family:Georgia,serif;font-size:35px}
+.hero p{line-height:2;color:#eee}
+.btn{display:inline-block;background:#c5a45d;color:#171510;padding:13px 25px;border:0;text-decoration:none;cursor:pointer;margin-top:12px}
+section{padding:40px 18px;max-width:1000px;margin:auto}
+h2{text-align:center;font-family:Georgia,serif;font-size:27px}
+.sub{text-align:center;color:#80745e;font-size:13px;margin-bottom:30px}
+.products{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px}
+.card{background:#fffaf1;padding:13px;text-align:center;border:1px solid #e6dcc9}
+.card img{width:100%;height:230px;object-fit:cover}
+.card h3{margin:15px 0 8px}
+.price{color:#9a7939;font-weight:bold}
+.card button{background:#171510;color:#e5cb91;padding:12px;border:0;width:100%;margin-top:12px}
+.quiz,.cart{background:#fffaf1;padding:22px;border:1px solid #e5dac5;margin-top:20px}
+label{display:block;margin:18px 0 8px}
+select,input{width:100%;padding:12px;border:1px solid #d5c8ae;background:white}
+.result{margin-top:15px;line-height:2;color:#66502b}
+.cart-item{padding:12px;border-bottom:1px solid #ddd}
+footer{text-align:center;background:#171510;color:#d9bd7a;padding:30px;font-size:12px}
+</style>
+</head>
+<body>
+
+<header>
+<div class="logo">AZIZ</div>
+<p>PERFUME</p>
+</header>
+
+<nav>
+<a href="#home">خانه</a>
+<a href="#products">محصولات</a>
+<a href="#quiz">انتخاب عطر</a>
+<a href="#cart">سبد خرید</a>
+</nav>
+
+<div class="hero" id="home">
+<h1>دنیای رایحه‌های خاص</h1>
+<p>انتخابی متفاوت برای سلیقه‌ای خاص</p>
+<a class="btn" href="#products">مشاهده محصولات</a>
+</div>
+
+<section id="products">
+<h2>محصولات ما</h2>
+<p class="sub">AZIZ PERFUME COLLECTION</p>
+<div class="products">
+<div class="card">
+<img src="https://images.unsplash.com/photo-1541643600914-78b084683601?w=600" alt="عطر">
+<h3>Tom Ford Fucking Fabulous</h3>
+<p>رایحه‌ای خاص و ماندگار</p>
+<p class="price">هر میلی‌لیتر ۵۶٬۰۰۰ تومان</p>
+<label>حجم موردنظر (۱ تا ۲۰ میلی‌لیتر)</label>
+<input id="volume" type="number" min="1" max="20" value="1">
+<p id="total" class="price">۵۶٬۰۰۰ تومان</p>
+<button onclick="addToCart()">افزودن به سبد خرید</button>
+</div>
+</div>
+</section>
+
+<section id="quiz">
+<h2>آزمون سلیقه بویایی</h2>
+<p class="sub">رایحه مورد علاقه‌ات را بهتر بشناس</p>
+<div class="quiz">
+<label>چه نوع دمایی را دوست داری؟</label>
+<select id="temp">
+<option value="warm">گرم</option>
+<option value="cool">خنک</option>
+<option value="mild">ملایم</option>
+<option value="all">چهارفصل</option>
+</select>
+
+<label>کدام نوع رایحه را می‌پسندی؟</label>
+<select id="taste">
+<option value="sweet">شیرین</option>
+<option value="bitter">تلخ</option>
+<option value="fresh">ترش و تازه</option>
+<option value="mild">ملایم</option>
+</select>
+
+<label>خانواده بویایی مورد علاقه؟</label>
+<select id="family">
+<option value="woody">چوبی</option>
+<option value="floral">گلی</option>
+<option value="oud">عودی</option>
+<option value="citrus">مرکباتی</option>
+</select>
+
+<button class="btn" onclick="recommend()">نمایش نتیجه</button>
+<div id="result" class="result"></div>
+</div>
+</section>
+
+<section id="cart">
+<h2>سبد خرید</h2>
+<div class="cart">
+<div id="items">سبد خرید شما خالی است.</div>
+<p id="sum" class="price">مجموع: ۰ تومان</p>
+<button class="btn" onclick="checkout()">ثبت درخواست سفارش</button>
+<p id="notice" class="result"></p>
+</div>
+</section>
+
+<footer>
+<div class="logo">AZIZ</div>
+<p>PERFUME</p>
+<p>AZIZ PERFUME — انتخابی از جنس سلیقه</p>
+</footer>
+
+<script>
+const pricePerMl = 56000;
+let cart = [];
+
+const volume = document.getElementById('volume');
+volume.addEventListener('input', () => {
+let v = Math.max(1,Math.min(20,Number(volume.value)||1));
+document.getElementById('total').textContent =
+(v*pricePerMl).toLocaleString('fa-IR')+' تومان';
+});
+
+function addToCart(){
+let v = Number(volume.value);
+if(!Number.isInteger(v)||v<1||v>20){
+alert('حجم باید بین ۱ تا ۲۰ میلی‌لیتر باشد.');
+return;
+}
+cart.push({name:'Tom Ford Fucking Fabulous',volume:v,price:v*pricePerMl});
+renderCart();
+alert('محصول به سبد خرید اضافه شد.');
+}
+
+function renderCart(){
+let items=document.getElementById('items');
+if(!cart.length){items.textContent='سبد خرید شما خالی است.';}
+else{
+items.innerHTML=cart.map((x,i)=>`
+<div class="cart-item">
+${x.name} — ${x.volume} میلی‌لیتر
+<br>${x.price.toLocaleString('fa-IR')} تومان
+<button onclick="removeItem(${i})">حذف</button>
+</div>`).join('');
+}
+let total=cart.reduce((s,x)=>s+x.price,0);
+document.getElementById('sum').textContent='مجموع: '+total.toLocaleString('fa-IR')+' تومان';
+}
+
+function removeItem(i){
+cart.splice(i,1);
+renderCart();
+}
+
+function recommend(){
+let temp=document.getElementById('temp').value;
+let taste=document.getElementById('taste').value;
+let family=document.getElementById('family').value;
+let result=document.getElementById('result');
+
+if(temp==='warm' && taste==='bitter' && family==='woody'){
+result.textContent='سلیقه تو به رایحه‌های گرم، تلخ و چوبی نزدیک است. تام فورد فاکینگ فبیولس ممکن است گزینه‌ای برای بررسی باشد؛ قبل از خرید نمونه‌اش را تست کن.';
+}else{
+result.textContent='سلیقه تو ترکیب متفاوتی از رایحه‌ها را می‌پسندد. فعلاً محصول موجود ما تطابق قطعی با انتخاب‌هایت ندارد؛ با اضافه شدن عطرهای جدید پیشنهاد دقیق‌تری خواهیم داشت.';
+}
+}
+
+function checkout(){
+if(!cart.length){
+document.getElementById('notice').textContent='ابتدا محصولی به سبد خرید اضافه کن.';
+return;
+}
+document.getElementById('notice').textContent=
+'درخواست شما آماده است. ثبت و پرداخت واقعی هنوز فعال نیست؛ برای سفارش واقعی باید سیستم امن سفارش‌گیری راه‌اندازی شود.';
+}
+</script>
+</body>
+</html>
